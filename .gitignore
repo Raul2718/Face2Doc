@@ -1,0 +1,58 @@
+# Internal
+/.etc/
+/paper/
+/READMEs/
+
+# Evaluation code
+/evaluation/
+/tests/
+/models/face_recognition/curricularface/
+/models/face_recognition/networks.py
+/models/face_recognition/LICENSE
+
+# Datasets, generated data and logs
+/data/
+/restore_reports/
+/logs/
+/vlm_judge/outputs/
+# VLM-judge calibration images are derived from CelebA-HQ / CFD and not redistributable
+/vlm_judge/example_images/*
+!/vlm_judge/example_images/README.md
+
+# Model weights
+/models/**/*.safetensors
+/models/**/*.ckpt
+/models/**/*.pth
+/models/**/*.pt
+/models/**/.cache/
+!/models/mtcnn/checkpoints/*.pt
+
+# Third-party code that may not be redistributed
+/external/emoca/
+/external/pid/checkpoints/
+
+# ai-toolkit
+/training/ai-toolkit/output/
+/training/ai-toolkit/aitk_db.db
+/training/ai-toolkit/ui/node_modules/
+/training/ai-toolkit/ui/.next/
+/training/ai-toolkit/ui/dist/
+/training/ai-toolkit/ui/next-env.d.ts
+
+# Everything else
+/input/
+/output/
+.env
+.venv/
+.venv-test/
+dev_requirements.txt
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.claude/
+.DS_Store
+*.log

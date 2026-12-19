@@ -1,0 +1,86 @@
+examples:
+- image: example_images/accept_1.png
+  checks:
+    Q1:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q2:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q3:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/accept_2.png
+  checks:
+    Q1:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q2:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q3:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/accept_3.png
+  checks:
+    Q1:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q2:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q3:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/19130.png
+  checks:
+    Q1:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q2:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q3:
+      passes: false
+      evidence: The lips are projected and pursed, with a tense, furrowed brow producing
+        a strained expression.
+      edit_prompt: Make the person's facial expression neutral.
+- image: example_images/28900.png
+  checks:
+    Q1:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q2:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q3:
+      passes: false
+      evidence: The lips are strongly puckered forward into a kiss-like expression.
+      edit_prompt: Make the person's facial expression neutral.
+- image: example_images/24579.png
+  checks:
+    Q1:
+      passes: false
+      evidence: The pupils are displaced sideways rather than directed at the camera.
+      edit_prompt: Make both eyes look directly into the camera.
+    Q2:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q3:
+      passes: true
+      evidence: null
+      edit_prompt: null

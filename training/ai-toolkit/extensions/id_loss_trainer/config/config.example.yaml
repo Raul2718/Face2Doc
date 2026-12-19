@@ -1,0 +1,37 @@
+# Use this extension with: process.type: id_loss_trainer
+id_loss:
+  enabled: true
+  eta: 1.0
+  sigma_scaling: one_minus_sigma_linear # one_minus_sigma_linear: 1-sigma | sigma_quadratic: sigma^2 | sigma_linear: sigma | none: 1
+  sigma_threshold: 0.9
+
+  # Optional linear warm-up. Omit both keys to enable immediately.
+  # start_step: 0
+  # end_step: 1000
+
+  loss_kwargs:
+    adaface_checkpoint_path: /path/to/adaface_ir101_webface12m.ckpt
+    crop_type: mtcnn_aligned_crop # mtcnn_aligned_crop | static | null
+    skip_failed_detection: false
+    batch_average: true
+
+# Each control_path_alternatives entry may independently select its identity target:
+# control_path_alternatives:
+#   - path: /path/to/control/images
+#     weight: 1
+#     id_loss_mode: mean # target (default) | input | mean
+
+# To use one restored target per identity with a random original image from the
+# matching identity folder, add a dataset like this alongside the existing data:
+# datasets:
+#   - folder_path: /path/to/restored/id_folders
+#     sampling_weight: 0.5 # Direct share; unspecified datasets collectively receive the remainder.
+#     control_path: /path/to/original/id_folders
+#     control_path_mode: random_same_subfolder
+#     # Use same_subfolder_filename instead to select the exact matching filename.
+#     id_loss_mode: target # target | input | mean
+#     default_caption: "Restore the input image..."
+#     resolution: [1024, 1024]
+#     buckets: true
+#     full_size_control_images: true
+#     cache_text_embeddings: false

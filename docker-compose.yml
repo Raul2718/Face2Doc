@@ -1,0 +1,29 @@
+# Face2Doc inference with Docker.
+services:
+  face2doc:
+    build: .
+    image: face2doc:latest
+    pull_policy: build   # built locally
+    stdin_open: true   # interactive license prompts
+    tty: true
+    ipc: host
+    volumes:
+      # downloaded weights (Face2Doc LoRAs, DECA/FLAME, PiD)
+      - face2doc-models:/models
+      # Hugging Face cache (Qwen-Image-Edit-2511, Gemma); a named volume, or an existing host cache
+      - ${FACE2DOC_HF_CACHE:-face2doc-hf}:/models/huggingface
+      # AdaFace weights, downloaded manually (see README)
+      - ./models/face_recognition/adaface/checkpoints:/app/models/face_recognition/adaface/checkpoints:ro
+      - ${FACE2DOC_INPUT:-./input}:/in:ro
+      - ${FACE2DOC_OUTPUT:-./output}:/out
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  face2doc-models:
+  face2doc-hf:

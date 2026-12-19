@@ -1,0 +1,56 @@
+server:
+  base_url: http://127.0.0.1:8000/v1
+  model: Qwen/Qwen3.8-27B-FP8
+  timeout_seconds: 600
+generation:
+  reasoning_effort: xhigh
+  reasoning_budget_tokens: 8192
+  final_answer_budget_tokens: 768
+  temperature: 0.3
+  top_p: 0.95
+  top_k: 20
+  seed: 0
+  enable_thinking: true
+segface:
+  weights: ../models/SegFace/convnext_celeba_512/model_299.pt
+  device: cuda:0
+  hair_below_tol: 0.05
+  hair_above_tol: 0.01
+  label_tol: 0.0001
+batch:
+  concurrency: 32
+  log_every: 10
+  save_model_reasoning: false
+judges:
+- id: gaze_expression
+  question_ids:
+  - Q1
+  - Q2
+  - Q3
+  system_prompt_file: prompts/gaze_expression.md
+  examples_file: examples/gaze_expression.yaml
+  candidate_instruction: Inspect every assigned check (Q1, Q2, Q3) independently.
+    Return explicit pass/fail evidence and repair commands for all of them, including
+    every simultaneous defect within your scope.
+- id: makeup_appearance
+  question_ids:
+  - Q5
+  - Q6
+  - Q7
+  - Q8
+  system_prompt_file: prompts/makeup_appearance.md
+  examples_file: examples/makeup_appearance.yaml
+  candidate_instruction: Inspect every assigned check (Q5, Q6, Q7, Q8) independently.
+    Return explicit pass/fail evidence and repair commands for all of them, including
+    every simultaneous defect within your scope.
+- id: artifacts_scene
+  question_ids:
+  - Q4
+  - Q9
+  - Q10
+  - Q11
+  system_prompt_file: prompts/artifacts_scene.md
+  examples_file: examples/artifacts_scene.yaml
+  candidate_instruction: Inspect every assigned check (Q4, Q9, Q10, Q11) independently.
+    Return explicit pass/fail evidence and repair commands for all of them, including
+    every simultaneous defect within your scope.

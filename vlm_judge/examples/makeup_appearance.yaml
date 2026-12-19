@@ -1,0 +1,131 @@
+examples:
+- image: example_images/accept_1.png
+  checks:
+    Q5:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q6:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q7:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q8:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/accept_2.png
+  checks:
+    Q5:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q6:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q7:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q8:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/accept_3.png
+  checks:
+    Q5:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q6:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q7:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q8:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/15767.png
+  checks:
+    Q5:
+      passes: false
+      evidence: Silver eyeshadow, thick dark eyeliner, heavy lashes, conspicuous
+        pink-plum lipstick, and conspicuous pink cheek blush are visible.
+      edit_prompt: Remove the eye makeup. Remove the lipstick. Remove cheek blush.
+    Q6:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q7:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q8:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/1658.png
+  checks:
+    Q5:
+      passes: false
+      evidence: Silver eyeshadow, dark eyeliner, and saturated plum lipstick are conspicuous.
+      edit_prompt: Remove the eye makeup. Remove the lipstick.
+    Q6:
+      passes: false
+      evidence: The facial skin has a coherent orange cast and strong directional
+        illumination with a dark shadow beneath the chin.
+      edit_prompt: Correct the facial skin tone to look natural under neutral white
+        light. Remove the orange cast from the facial skin.
+    Q7:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q8:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/15125.png
+  checks:
+    Q5:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q6:
+      passes: false
+      evidence: Strong frontal illumination washes out facial detail, with a visibly
+        clipped bright highlight on the forehead.
+      edit_prompt: Correct the facial skin tone to look natural under neutral white light.
+    Q7:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q8:
+      passes: false
+      evidence: Glossy reflective patches are visible on the forehead, nose, and cheeks.
+      edit_prompt: Remove the face shine while preserving the skin texture.
+- image: example_images/14319.png
+  checks:
+    Q5:
+      passes: false
+      evidence: Dark eyeshadow and thick upper eyeliner are conspicuous.
+      edit_prompt: Remove the eye makeup.
+    Q6:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q7:
+      passes: false
+      evidence: The entire portrait is strongly desaturated with a sepia tint, washing out natural colors in the skin, hair, and clothing.
+      edit_prompt: Restore the colors.
+    Q8:
+      passes: true
+      evidence: null
+      edit_prompt: null

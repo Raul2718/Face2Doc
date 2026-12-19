@@ -1,0 +1,110 @@
+examples:
+- image: example_images/accept_1.png
+  checks:
+    Q4:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q9:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q10:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q11:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/accept_2.png
+  checks:
+    Q4:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q9:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q10:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q11:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/accept_3.png
+  checks:
+    Q4:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q9:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q10:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q11:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/3375.png
+  checks:
+    Q4:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q9:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q10:
+      passes: false
+      evidence: A large dark shadow is visible along the left side of the white background.
+      edit_prompt: Make the background plain and uniformly white. Remove the background
+        shadows.
+    Q11:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/9707.png
+  checks:
+    Q4:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q9:
+      passes: false
+      evidence: Faint white text characters are overlaid across the nose and cheek.
+      edit_prompt: Remove the artifacts from the face while preserving the skin texture.
+    Q10:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q11:
+      passes: true
+      evidence: null
+      edit_prompt: null
+- image: example_images/2144.png
+  checks:
+    Q4:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q9:
+      passes: false
+      evidence: A small yellow artifact and a thin curved line are visible on the cheek beside the mouth.
+      edit_prompt: Remove the artifacts from the face while preserving the skin texture.
+    Q10:
+      passes: true
+      evidence: null
+      edit_prompt: null
+    Q11:
+      passes: true
+      evidence: null
+      edit_prompt: null
