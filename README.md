@@ -1,8 +1,11 @@
+<div align="center">
+
 # Face2Doc: Identity-Preserving Conversion of Unconstrained Face Images into Document-Style Portraits
 
 **Raul Ismayilov**, **Dzemila Sero**, **Luuk Spreeuwers**<br>
 University of Twente
 
+[![Hugging Face Demo](https://img.shields.io/badge/Hugging_Face-Demo-FF9D00.svg)](https://huggingface.co/spaces/Raul2718/Face2Doc)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-Model-FFD21E.svg)](https://huggingface.co/Raul2718/Face2Doc)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -13,6 +16,10 @@ Stage 3 portraits. OFIQ Unified Quality (0–100) is the unified quality score o
 [OFIQ](https://github.com/BSI-OFIQ/OFIQ-Project) on the original images and the Face2Doc outputs. Images are used under the
 EasyPortrait [license](https://github.com/hukenovs/easyportrait/blob/main/license/en_us.pdf), cropped and converted
 with Face2Doc.</sub>
+
+🚀 **Try Face2Doc without installation in the [Hugging Face Space](https://huggingface.co/spaces/Raul2718/Face2Doc).**
+
+</div>
 
 > **Abstract:** *Many face biometric systems, from border and immigration inspection to differential morphing
 > attack detection (D-MAD), assume document-style facial images compliant with ISO/IEC 39794-5, which tools such
@@ -26,19 +33,28 @@ with Face2Doc.</sub>
 > highest identity similarity and only marginally increased verification error rates. When applied to D-MAD,
 > documentization can improve detection, particularly for strongly non-compliant live captures.*
 
-## Table of Contents
+![Face2Doc overview](assets/pipeline.png)
 
-- [Models](#models)
-- [Quick Start with Docker](#quick-start-with-docker)
-- [Local Installation](#local-installation)
-- [Inference without Docker](#inference-without-docker)
-- [Training and Data](#training-and-data)
-- [Third-Party Components](#third-party-components)
-- [Acknowledgments](#acknowledgments)
-- [Citation](#citation)
-- [License](#license)
+<sub>Overview of Face2Doc. (a) Stage 1 adapts Qwen-Image-Edit-2511 to document-style portraits, Stage 2 learns
+documentization from 17 synthetic degradations of each controlled portrait, and Stage 3 extends it to real-world
+images with curated targets. (b) All stages share the same model with a stage-specific LoRA. Due to license
+restrictions, portraits from [FRLL](https://doi.org/10.6084/m9.figshare.5047666.v5) (CC BY 4.0), with our
+synthetic variations of them, and [EasyPortrait](https://github.com/hukenovs/easyportrait) are shown in place of
+the Chicago Face Database and CelebA-HQ images.</sub>
 
-## Models
+## 📑 Table of Contents
+
+- [Models](#-models)
+- [Quick Start with Docker](#-quick-start-with-docker)
+- [Local Installation](#-local-installation)
+- [Inference without Docker](#-inference-without-docker)
+- [Training and Data](#-training-and-data)
+- [Third-Party Components](#-third-party-components)
+- [Acknowledgments](#-acknowledgments)
+- [Citation](#-citation)
+- [License](#-license)
+
+## 🧩 Models
 
 The LoRAs are available on [Hugging Face](https://huggingface.co/Raul2718/Face2Doc). Both run with the
 4-step [Lightning LoRA](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning), at about 3.4 s per
@@ -49,10 +65,10 @@ The LoRAs are available on [Hugging Face](https://huggingface.co/Raul2718/Face2D
 | **Face2Doc Stage 3** (default) | real CelebA-HQ images with curated targets | in-the-wild images with more variation, such as makeup, hair over the face, or strong expressions |
 | **Face2Doc Stage 2** | synthetic degradations of controlled portraits | somewhat controlled images, even with poor pose, expression, or lighting. It has slightly higher identity similarity, but since its training inputs are synthetic, it tends to carry over attributes of real images such as makeup |
 
-## Quick Start with Docker
+## 🐳 Quick Start with Docker
 
 The fastest way to get started if you only want to documentize images. To train Face2Doc or work with the code,
-follow the [Local Installation](#local-installation) instead.
+follow the [Local Installation](#-local-installation) instead.
 
 Docker aligns your input images, documentizes them with Face2Doc Stage 2 or Stage 3, and optionally adds fine
 detail with [PiD](https://github.com/nv-tlabs/PiD).
@@ -122,7 +138,7 @@ already documentized, so you can add images and only the new ones go through the
 
 To uninstall, run `docker compose down --volumes`. This **deletes all downloaded weights**.
 
-## Local Installation
+## 📦 Local Installation
 
 ```bash
 python3.12 -m venv .venv
@@ -159,7 +175,7 @@ wget -P models/BiRefNet \
 Qwen-Image-Edit-2511 (~58 GB) and the face landmark detector used for alignment are downloaded automatically
 on first use. The PiD weights are covered in the next section.
 
-## Inference without Docker
+## 💻 Inference without Docker
 
 **1. Align** the input images to the median head placement of the training portraits and replace the background with
 grey:
@@ -193,7 +209,7 @@ Its Gemma-2-2B text encoder is downloaded automatically on first use. The
 [PiD weights](https://huggingface.co/nvidia/PiD) are licensed by NVIDIA under the NVIDIA Source Code License
 (see the model page) and are not part of this repository.
 
-## Training and Data
+## 🧠 Training and Data
 
 Training data is not part of this repository. The scripts to rebuild the training data and
 to train all three stages are:
@@ -203,7 +219,7 @@ to train all three stages are:
 - [`corruptions/`](corruptions/README.md): the 17 synthetic degradations used as Stage 2 inputs.
 - [`vlm_judge/`](vlm_judge/README.md): the SegFace and VLM checks used to curate the Stage 3 targets.
 
-## Third-Party Components
+## 🔗 Third-Party Components
 
 | Path | Source | License |
 |---|---|---|
@@ -216,7 +232,7 @@ to train all three stages are:
 | `models/face_recognition/adaface/`, `.../id_loss_trainer/adaface/` | adapted from [mk-minchul/AdaFace](https://github.com/mk-minchul/AdaFace) | MIT |
 | `external/emoca/` (not included, fetched by `setup_emoca.sh`) | [radekd91/emoca](https://github.com/radekd91/emoca) | MPI non-commercial |
 
-## Acknowledgments
+## 🤝 Acknowledgments
 
 This research was funded by the European Union under the Horizon Europe programme, Grant Agreement
 No. 101121280 (EINSTEIN). Views and opinions expressed are however those of the author(s) only and do not
@@ -225,7 +241,7 @@ responsible for them.
 
 ![Funded by the European Union](assets/eu-funding-icon.png)
 
-## Citation
+## 📝 Citation
 
 If you use Face2Doc in your research, please cite:
 
@@ -237,9 +253,11 @@ If you use Face2Doc in your research, please cite:
 }
 ```
 
-## License
+## 📄 License
 
 The Face2Doc code is released under the [MIT License](LICENSE). Third-party components keep their own licenses
 (table above). The example figure `assets/examples.gif` is shared under the
 [EasyPortrait license](https://github.com/hukenovs/easyportrait/blob/main/license/en_us.pdf), like the images it is
-based on.
+based on. The face images in the overview figure `assets/pipeline.png` keep their licenses: FRLL portraits and
+their variations under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and EasyPortrait images under
+the EasyPortrait license.

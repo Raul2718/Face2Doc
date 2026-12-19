@@ -3,6 +3,9 @@
 /paper/
 /READMEs/
 
+# Hugging Face Space source (hosted at huggingface.co/spaces/Raul2718/Face2Doc)
+/demo/
+
 # Evaluation code
 /evaluation/
 /tests/
