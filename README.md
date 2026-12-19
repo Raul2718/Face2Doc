@@ -9,8 +9,7 @@ University of Twente
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-Model-FFD21E.svg)](https://huggingface.co/Raul2718/Face2Doc)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-![Face2Doc examples](assets/examples.gif)
-
+![Face2Doc examples](assets/examples.gif)<br>
 <sub>Unconstrained images from [EasyPortrait](https://github.com/hukenovs/easyportrait) and their Face2Doc
 Stage 3 portraits. OFIQ Unified Quality (0–100) is the unified quality score of ISO/IEC 29794-5, computed with
 [OFIQ](https://github.com/BSI-OFIQ/OFIQ-Project) on the original images and the Face2Doc outputs. Images are used under the
@@ -33,8 +32,7 @@ with Face2Doc.</sub>
 > highest identity similarity and only marginally increased verification error rates. When applied to D-MAD,
 > documentization can improve detection, particularly for strongly non-compliant live captures.*
 
-![Face2Doc overview](assets/pipeline.png)
-
+![Face2Doc overview](assets/pipeline.png)<br>
 <sub>Overview of Face2Doc. (a) Stage 1 adapts Qwen-Image-Edit-2511 to document-style portraits, Stage 2 learns
 documentization from 17 synthetic degradations of each controlled portrait, and Stage 3 extends it to real-world
 images with curated targets. (b) All stages share the same model with a stage-specific LoRA. Due to license
