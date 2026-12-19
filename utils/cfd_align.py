@@ -49,6 +49,10 @@ from PIL import Image, ImageColor, ImageOps
 from skimage.transform import estimate_transform, warp
 from tqdm import tqdm
 
+# Images larger than DETECT_MAX_SIZE are detected on a copy downscaled to DETECT_SIZE
+DETECT_MAX_SIZE = 2560
+DETECT_SIZE = 2048
+
 
 @dataclass
 class PreparedFace:
@@ -210,7 +214,12 @@ class HeadModel:
 
     def preprocess(self, path):
         image = read_image(path)
-        frame = np.asarray(image, dtype=np.uint8)
+        detection = image
+        if max(image.size) > DETECT_MAX_SIZE:
+            scale = DETECT_SIZE / max(image.size)
+            size = (round(image.width * scale), round(image.height * scale))
+            detection = image.resize(size, Image.Resampling.LANCZOS)
+        frame = np.asarray(detection, dtype=np.uint8)
         landmark_sets, landmark_scores, _ = self.detector.model.get_landmarks(
             frame, return_bboxes=True, return_landmark_score=True
         )
@@ -227,6 +236,7 @@ class HeadModel:
             return None
 
         fan_landmarks = np.asarray(landmark_sets[face_index], dtype=np.float64)
+        fan_landmarks *= [image.width / detection.width, image.height / detection.height]
         image, fan_landmarks, eye_angle, eye_center = level_eyes(image, fan_landmarks)
         frame = np.asarray(image, dtype=np.uint8)
         box = np.array(
