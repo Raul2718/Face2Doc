@@ -5,6 +5,7 @@
 **Raul Ismayilov**, **Dzemila Sero**, **Luuk Spreeuwers**<br>
 University of Twente
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.32414-b31b1b.svg)](https://arxiv.org/abs/2612.32414)
 [![Hugging Face Demo](https://img.shields.io/badge/Hugging_Face-Demo-FF9D00.svg)](https://huggingface.co/spaces/Raul2718/Face2Doc)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-Model-FFD21E.svg)](https://huggingface.co/Raul2718/Face2Doc)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -244,10 +245,11 @@ responsible for them.
 If you use Face2Doc in your research, please cite:
 
 ```bibtex
-@inproceedings{ismayilov2026face2doc,
-  title     = {{Face2Doc}: Identity-Preserving Conversion of Unconstrained Face Images into Document-Style Portraits},
-  author    = {Ismayilov, Raul and Sero, Dzemila and Spreeuwers, Luuk},
-  year      = {2026}
+@article{ismayilov2026face2doc,
+  title   = {{Face2Doc}: Identity-Preserving Conversion of Unconstrained Face Images into Document-Style Portraits},
+  author  = {Ismayilov, Raul and Sero, Dzemila and Spreeuwers, Luuk},
+  journal = {arXiv preprint arXiv:2612.32414},
+  year    = {2026}
 }
 ```
 
